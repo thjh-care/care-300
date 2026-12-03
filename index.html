@@ -532,11 +532,11 @@
 
     <section class="card card-accent">
       <div class="section-title">
-        <span>三款全通關獎勵</span>
+        <span>三款全通關</span>
         <button class="btn btn-outline" type="button" onclick="openHonorModal()">查看全通關榮譽榜</button>
       </div>
       <p style="margin: 0;">
-        依三款遊戲全部通關的先後順序，前 50 名頒獎，第 51 名起蓋榮譽卡。每人以最後一款首次通關的時間排名，重玩不影響名次。
+        依三款遊戲全部通關的先後順序排列。
       </p>
       <div class="reward-stats" id="rewardStats">
         <span class="stat-chip">載入即時名額統計中...</span>
@@ -552,7 +552,7 @@
   <div class="modal-backdrop" id="honorModal" onclick="closeHonorModal(event)">
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <strong>三款全通關榮譽榜（前 50 名頒獎／第 51 名起榮譽卡）</strong>
+        <strong>三款全通關榮譽榜</strong>
         <button class="btn btn-outline" type="button" style="padding:4px 10px;" onclick="closeHonorModal()">關閉</button>
       </div>
       <div class="modal-body" id="honorModalBody">
@@ -712,7 +712,7 @@
 
         let rewardBadge = '<span class="badge badge-pending">進度 ' + prog.clearedCount + ' / 3</span>';
         if (prog.clearedCount === 3 && prog.rewardRank) {
-          rewardBadge = '<span class="badge badge-gold">🎉 三款全通關 · 第 ' + prog.rewardRank + ' 名（' + escapeHtml(prog.rewardType) + '）</span>';
+          rewardBadge = '<span class="badge badge-gold">🎉 三款全通關 · 第 ' + prog.rewardRank + ' 名</span>';
         }
 
         html +=
@@ -835,8 +835,7 @@
       const s = data.stats || { totalParticipants: 0, allClearedCount: 0, remainingAwardSlots: data.topLimit };
       document.getElementById('rewardStats').innerHTML =
         '<span class="stat-chip">已登錄參與人數：' + s.totalParticipants + ' 人</span>' +
-        '<span class="stat-chip">三款全通關：' + s.allClearedCount + ' 人</span>' +
-        '<span class="stat-chip">前 ' + data.topLimit + ' 名頒獎剩餘名額：' + s.remainingAwardSlots + ' 名</span>';
+        '<span class="stat-chip">三款全通關：' + s.allClearedCount + ' 人</span>';
     }
 
     function openHonorModal() {
@@ -852,14 +851,13 @@
 
       body.innerHTML =
         '<table>' +
-          '<thead><tr><th>名次</th><th>班級</th><th>姓名</th><th>獎勵資格</th><th>全通關時間</th></tr></thead>' +
+          '<thead><tr><th>名次</th><th>班級</th><th>姓名</th><th>全通關時間</th></tr></thead>' +
           '<tbody>' +
             list.map(function(item) {
               return '<tr>' +
                 '<td><strong>#' + item.rank + '</strong></td>' +
                 '<td>' + escapeHtml(item.className) + '</td>' +
                 '<td>' + escapeHtml(item.name) + '</td>' +
-                '<td><span class="badge ' + (item.rank <= 50 ? 'badge-gold' : 'badge-pass') + '">' + escapeHtml(item.rewardType) + '</span></td>' +
                 '<td style="font-size:0.84rem;color:#475569;">' + escapeHtml(item.allClearedAt) + '</td>' +
               '</tr>';
             }).join('') +
