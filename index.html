@@ -73,7 +73,7 @@
       border: 3px solid var(--border-thick);
       border-radius: 22px;
       box-shadow: 6px 6px 0 var(--border-thick);
-      padding: 28px 24px 0;
+      padding: 26px 24px 0;
       margin-bottom: 22px;
       color: #FFFFFF;
       text-align: center;
@@ -88,7 +88,7 @@
       padding: 4px 14px;
       border-radius: 999px;
       border: 2px solid var(--border-thick);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero-title {
@@ -103,12 +103,14 @@
     .hero-title .hl { color: var(--accent-yellow); }
 
     .hero-subtitle {
-      margin: 10px 0 18px;
+      margin: 8px 0 10px;
       font-size: 1.05rem;
       font-weight: 600;
       color: #F0F9FF;
       text-shadow: 1px 1px 0 rgba(15, 41, 66, 0.55);
     }
+
+
 
     .hero-scene {
       width: 100%;
@@ -125,8 +127,54 @@
       0% { transform: translateX(960px); }
       100% { transform: translateX(-140px); }
     }
+    @keyframes studentBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.8px); }
+    }
+    @keyframes studentStroll {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      25% { transform: translateX(8px) translateY(-2px); }
+      50% { transform: translateX(16px) translateY(0px); }
+      75% { transform: translateX(8px) translateY(-2px); }
+    }
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes flagSway {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(1.5px); }
+    }
     .car-right { animation: driveRight 11s linear infinite; }
     .car-left { animation: driveLeft 13s linear infinite; }
+    .stu-bob { animation: studentBob var(--dur, 2.2s) ease-in-out var(--delay, 0s) infinite; }
+    .stu-stroll { animation: studentStroll var(--dur, 5.5s) ease-in-out var(--delay, 0s) infinite; }
+    .balloon-float { animation: balloonFloat var(--dur, 3.6s) ease-in-out var(--delay, 0s) infinite; }
+    .star-twinkle { transform-box: fill-box; transform-origin: center; animation: starTwinkle var(--dur, 2.4s) ease-in-out var(--delay, 0s) infinite; }
+    @keyframes fireworkPop {
+      0% { opacity: 0; transform: scale(0.2); }
+      25% { opacity: 1; transform: scale(1.05); }
+      70% { opacity: 0.9; transform: scale(1.18); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-6px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(34px) rotate(180deg); opacity: 0; }
+    }
+    @keyframes signGlow {
+      0%, 100% { filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.55)); }
+      50% { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 1)); }
+    }
+    .flag-sway { animation: flagSway 2.8s ease-in-out infinite; }
+    .firework-burst { transform-box: fill-box; transform-origin: center; animation: fireworkPop var(--dur, 2.8s) ease-out var(--delay, 0s) infinite; }
+    .confetti-piece { transform-box: fill-box; transform-origin: center; animation: confettiFall var(--dur, 3.4s) linear var(--delay, 0s) infinite; }
+    .sign-glow { animation: signGlow 2.2s ease-in-out infinite; }
 
     .card {
       background: var(--card-bg);
@@ -353,6 +401,89 @@
 
     .btn-outline:hover { background: #F1F5F9; }
 
+    .btn-locked {
+      background: #E2E8F0;
+      color: #64748B;
+      border-color: #94A3B8;
+      box-shadow: none;
+      cursor: not-allowed;
+      width: 100%;
+    }
+
+    .badge-lock {
+      background: #F1F5F9;
+      color: #475569;
+      border-color: #94A3B8;
+    }
+
+    .badge-unlock {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #D97706;
+    }
+
+    .mission4-wrap {
+      margin-bottom: 22px;
+    }
+
+    .mission4-card {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 58%, #FEF9C3 100%);
+      border: 3px solid var(--border-thick);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--border-thick);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .mission4-card.is-locked {
+      background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+      border-style: dashed;
+      border-color: #64748B;
+      box-shadow: 4px 4px 0 #94A3B8;
+    }
+
+    .mission4-card-main {
+      flex: 1 1 360px;
+    }
+
+    .mission4-card-action {
+      flex: 0 0 260px;
+    }
+
+    .m4-progress-row {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px dashed #CBD5E1;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .m4-progress-row.done {
+      border-style: solid;
+      border-color: var(--ok-green);
+      background: #F0FDF4;
+    }
+
+    .m4-progress-row.unlocked {
+      border-style: solid;
+      border-color: #D97706;
+      background: #FFFBEB;
+    }
+
+    .card-m4 {
+      border-left: 10px solid #0F766E;
+    }
+
     .reward-stats {
       display: flex;
       flex-wrap: wrap;
@@ -440,6 +571,7 @@
       .lookup-form .btn-search { grid-column: 1 / -1; width: 100%; }
       .games-grid { grid-template-columns: 1fr; }
       .progress-strip { grid-template-columns: 1fr; }
+      .mission4-card-action { flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -455,18 +587,27 @@
       <h1 class="hero-title">敦中 <span class="hl">不狂飆</span></h1>
       <p class="hero-subtitle">安全不是運氣，而是一種能力。</p>
 
-      <svg class="hero-scene" viewBox="0 0 900 175" xmlns="http://www.w3.org/2000/svg" aria-label="敦化國中校園街景動畫">
+      <svg class="hero-scene" viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg" aria-label="敦化國中校園街景動畫">
+        <!-- 動態里程碑背景層（彩虹、氣球、星星） -->
+        <g id="campusSkyEffectsLayer"></g>
+
+        <!-- 雲朵 -->
         <g fill="#FFFFFF" opacity="0.85">
           <rect x="70" y="22" width="76" height="20" rx="10"/>
           <rect x="92" y="12" width="40" height="16" rx="8"/>
           <rect x="710" y="18" width="90" height="22" rx="11"/>
           <rect x="735" y="8" width="46" height="16" rx="8"/>
         </g>
+
+        <!-- 校舍建築 -->
         <g>
           <rect x="255" y="34" width="390" height="78" rx="6" fill="#F8FAFC" stroke="#0F2942" stroke-width="3"/>
-          <rect x="330" y="20" width="240" height="24" rx="6" fill="#0F2942"/>
-          <text x="450" y="37" text-anchor="middle" fill="#FACC15" font-size="13" font-weight="900">敦化國中 · CARE 300</text>
-          <g fill="#93C5FD" stroke="#0F2942" stroke-width="2">
+          <g id="campusSignGroup">
+            <rect x="330" y="20" width="240" height="24" rx="6" fill="#0F2942"/>
+            <text x="450" y="37" text-anchor="middle" fill="#FACC15" font-size="13" font-weight="900">敦化國中 · CARE 300</text>
+          </g>
+          <!-- 教室窗戶（達標後會亮暖黃光） -->
+          <g id="campusWindowsGroup" fill="#93C5FD" stroke="#0F2942" stroke-width="2">
             <rect x="275" y="54" width="32" height="22" rx="3"/>
             <rect x="320" y="54" width="32" height="22" rx="3"/>
             <rect x="365" y="54" width="32" height="22" rx="3"/>
@@ -474,14 +615,24 @@
             <rect x="548" y="54" width="32" height="22" rx="3"/>
             <rect x="593" y="54" width="32" height="22" rx="3"/>
           </g>
+          <!-- 窗邊探頭學生層 -->
+          <g id="campusWindowStudentsLayer"></g>
+          <!-- 校門 -->
           <rect x="422" y="64" width="56" height="48" fill="#FACC15" stroke="#0F2942" stroke-width="3"/>
         </g>
+
+        <!-- 校舍屋頂慶祝旗幟層（30 人以上解鎖） -->
+        <g id="campusBuntingLayer"></g>
+
+        <!-- 校園大樹 -->
         <g stroke="#0F2942" stroke-width="3">
           <rect x="132" y="82" width="12" height="30" fill="#92400E"/>
           <circle cx="138" cy="70" r="24" fill="#22C55E"/>
           <rect x="752" y="82" width="12" height="30" fill="#92400E"/>
           <circle cx="758" cy="70" r="24" fill="#22C55E"/>
         </g>
+
+        <!-- 紅綠燈 -->
         <g stroke="#0F2942" stroke-width="2.5">
           <rect x="206" y="42" width="6" height="70" fill="#475569"/>
           <rect x="197" y="34" width="24" height="42" rx="5" fill="#1E293B"/>
@@ -489,27 +640,39 @@
           <circle cx="209" cy="56" r="4.5" fill="#FACC15"/>
           <circle cx="209" cy="67" r="4.5" fill="#22C55E"/>
         </g>
-        <rect x="0" y="112" width="900" height="63" fill="#334155"/>
-        <line x1="0" y1="112" x2="900" y2="112" stroke="#0F2942" stroke-width="3"/>
-        <line x1="0" y1="143" x2="900" y2="143" stroke="#FACC15" stroke-width="3" stroke-dasharray="18 14"/>
+
+        <!-- 校園人行道 / 廣場（讓學生站立與散步的安全區域） -->
+        <rect x="0" y="109" width="900" height="18" fill="#E2E8F0"/>
+        <line x1="0" y1="109" x2="900" y2="109" stroke="#0F2942" stroke-width="2.5"/>
+        <line x1="0" y1="127" x2="900" y2="127" stroke="#0F2942" stroke-width="3"/>
+
+        <!-- 動態學生層（人數越多，越多敦中同學出現在校園裡） -->
+        <g id="campusStudentsLayer"></g>
+
+        <!-- 馬路與斑馬線 -->
+        <rect x="0" y="127" width="900" height="63" fill="#334155"/>
+        <line x1="0" y1="127" x2="900" y2="127" stroke="#0F2942" stroke-width="3"/>
+        <line x1="0" y1="158" x2="900" y2="158" stroke="#FACC15" stroke-width="3" stroke-dasharray="18 14"/>
         <g fill="#FFFFFF" opacity="0.92">
-          <rect x="415" y="117" width="70" height="7" rx="2"/>
-          <rect x="415" y="129" width="70" height="7" rx="2"/>
-          <rect x="415" y="141" width="70" height="7" rx="2"/>
-          <rect x="415" y="153" width="70" height="7" rx="2"/>
-          <rect x="415" y="165" width="70" height="7" rx="2"/>
+          <rect x="415" y="132" width="70" height="7" rx="2"/>
+          <rect x="415" y="144" width="70" height="7" rx="2"/>
+          <rect x="415" y="156" width="70" height="7" rx="2"/>
+          <rect x="415" y="168" width="70" height="7" rx="2"/>
+          <rect x="415" y="180" width="70" height="7" rx="2"/>
         </g>
+
+        <!-- 移動車輛 -->
         <g class="car-right">
-          <rect x="0" y="117" width="58" height="20" rx="6" fill="#FACC15" stroke="#0F2942" stroke-width="2.5"/>
-          <rect x="10" y="111" width="32" height="10" rx="4" fill="#FEF08A" stroke="#0F2942" stroke-width="2"/>
-          <circle cx="14" cy="137" r="5" fill="#0F2942"/>
-          <circle cx="44" cy="137" r="5" fill="#0F2942"/>
+          <rect x="0" y="132" width="58" height="20" rx="6" fill="#FACC15" stroke="#0F2942" stroke-width="2.5"/>
+          <rect x="10" y="126" width="32" height="10" rx="4" fill="#FEF08A" stroke="#0F2942" stroke-width="2"/>
+          <circle cx="14" cy="152" r="5" fill="#0F2942"/>
+          <circle cx="44" cy="152" r="5" fill="#0F2942"/>
         </g>
         <g class="car-left">
-          <rect x="0" y="148" width="58" height="20" rx="6" fill="#FDE047" stroke="#0F2942" stroke-width="2.5"/>
-          <rect x="16" y="142" width="32" height="10" rx="4" fill="#FEF9C3" stroke="#0F2942" stroke-width="2"/>
-          <circle cx="14" cy="168" r="5" fill="#0F2942"/>
-          <circle cx="44" cy="168" r="5" fill="#0F2942"/>
+          <rect x="0" y="163" width="58" height="20" rx="6" fill="#FDE047" stroke="#0F2942" stroke-width="2.5"/>
+          <rect x="16" y="157" width="32" height="10" rx="4" fill="#FEF9C3" stroke="#0F2942" stroke-width="2"/>
+          <circle cx="14" cy="183" r="5" fill="#0F2942"/>
+          <circle cx="44" cy="183" r="5" fill="#0F2942"/>
         </g>
       </svg>
     </section>
@@ -529,6 +692,7 @@
 
     <h2 class="section-heading">選擇你的交安挑戰</h2>
     <section class="games-grid" id="gamesGrid"></section>
+    <section class="mission4-wrap" id="mission4Container"></section>
 
     <section class="card card-accent">
       <div class="section-title">
@@ -539,13 +703,23 @@
         依三款遊戲全部通關的先後順序排列。
       </p>
       <div class="reward-stats" id="rewardStats">
-        <span class="stat-chip">載入即時名額統計中...</span>
+        <span class="stat-chip">載入即時統計中...</span>
+      </div>
+    </section>
+
+    <section class="card card-m4">
+      <div class="section-title">
+        <span>任務 4｜校門不狂飆 過關匯整</span>
+        <button class="btn btn-outline" type="button" onclick="openM4HonorModal()">查看校門不狂飆過關名單</button>
+      </div>
+      <div class="reward-stats" id="m4Stats">
+        <span class="stat-chip">載入任務 4 統計中...</span>
       </div>
     </section>
 
     <footer class="footer">
       <p><strong id="footerSchool">臺北市立敦化國民中學</strong> | CARE 300 交通安全教育</p>
-      <p id="footerVersion">首頁 v2.2 · 三款遊戲即時同步</p>
+      <p id="footerVersion">首頁 v2.7 · 動態校園動畫 · 四款遊戲即時同步</p>
     </footer>
   </div>
 
@@ -561,9 +735,22 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="m4HonorModal" onclick="closeM4HonorModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <strong>任務 4｜校門不狂飆 過關名單</strong>
+        <button class="btn btn-outline" type="button" style="padding:4px 10px;" onclick="closeM4HonorModal()">關閉</button>
+      </div>
+      <div class="modal-body" id="m4HonorModalBody">
+        <p class="muted">載入過關名單中...</p>
+      </div>
+    </div>
+  </div>
+
   <script>
     // 已預先填入您的 Google Apps Script API 網址（更新部署時選「管理部署作業 → 新版本」即可維持同一網址）
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxhmDl6GSUlDKut6AmUJ4UCOJEXfquEfS9b3NQDLMP-Y8AakzX-RZGcVopAamceaoRg/exec';
+    const PORTAL_VERSION = 'v2.7';
 
     let portalState = null;
     let isEditingProfile = false;
@@ -648,6 +835,278 @@
       return json.data;
     }
 
+    // 供老師測試不同人數階段用（例如網址後方加 ?demo=120&demoClear=25，一般學生開啟不受影響）
+    function getDemoStatsOverride() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (!params.has('demo')) return null;
+        const total = Math.max(0, parseInt(params.get('demo'), 10) || 0);
+        const cleared = params.has('demoClear')
+          ? Math.max(0, Math.min(total, parseInt(params.get('demoClear'), 10) || 0))
+          : Math.floor(total * 0.2);
+        return { totalParticipants: total, allClearedCount: cleared, isDemo: true };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // 固定亂數產生器，確保同一編號學生每次重新整理都在同一個位置，不會亂跳
+    function seededRand(seed) {
+      const x = Math.sin(seed * 9301 + 49297) * 233280;
+      return x - Math.floor(x);
+    }
+
+    // 依全校預期約 1000 人遊玩設計：800 人達滿校盛典（最高 80 位動態學生＋全套特效）
+    function calcVisibleStudentCount(total) {
+      if (total <= 0) return 0;
+      if (total <= 15) return total;
+      if (total <= 100) return Math.round(15 + ((total - 15) / 85) * 15);      // 16~100 人 → 16~30 位
+      if (total <= 300) return Math.round(30 + ((total - 100) / 200) * 18);    // 101~300 人 → 31~48 位
+      if (total <= 550) return Math.round(48 + ((total - 300) / 250) * 16);    // 301~550 人 → 49~64 位
+      if (total < 800)  return Math.round(64 + ((total - 550) / 250) * 15);    // 551~799 人 → 65~79 位
+      return 80;                                                               // 800 人以上 → 80 位滿校
+    }
+
+    function buildStudentSvg(x, y, index, isStar, isStroll) {
+      const shirts = ['#38BDF8', '#34D399', '#FB7185', '#FBBF24', '#A78BFA', '#F97316', '#FFFFFF', '#60A5FA'];
+      const skins = ['#FDE68A', '#FED7AA', '#FDBA74'];
+      const hairs = ['#0F2942', '#1E293B', '#451A03', '#312E81'];
+      const bags = ['#EF4444', '#2563EB', '#10B981', '#F59E0B', '#EC4899'];
+
+      const shirt = shirts[index % shirts.length];
+      const skin = skins[index % skins.length];
+      const hair = hairs[index % hairs.length];
+      const bag = bags[(index * 3) % bags.length];
+      const dur = (isStroll ? (4.8 + seededRand(index + 7) * 2.6) : (1.8 + seededRand(index + 13) * 1.4)).toFixed(2);
+      const delay = (seededRand(index + 29) * 2.4).toFixed(2);
+      const animClass = isStroll ? 'stu-stroll' : 'stu-bob';
+      const hasPonytail = index % 3 === 1;
+      const waveArm = index % 2 === 0;
+
+      let starBadge = '';
+      if (isStar) {
+        starBadge =
+          '<g transform="translate(0,-27)">' +
+            '<polygon points="0,-5.5 1.7,-1.8 5.8,-1.5 2.6,1.2 3.6,5.2 0,3.1 -3.6,5.2 -2.6,1.2 -5.8,-1.5 -1.7,-1.8" fill="#FACC15" stroke="#0F2942" stroke-width="1.2"/>' +
+          '</g>';
+      }
+
+      return (
+        '<g transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')">' +
+          '<g class="' + animClass + '" style="--dur:' + dur + 's;--delay:' + delay + 's;">' +
+            '<ellipse cx="0" cy="1.5" rx="6.5" ry="2.2" fill="#0F2942" opacity="0.22"/>' +
+            '<rect x="-7.2" y="-12.5" width="4.5" height="7" rx="1.8" fill="' + bag + '" stroke="#0F2942" stroke-width="1.3"/>' +
+            '<line x1="-2.2" y1="-4.5" x2="-2.6" y2="0.5" stroke="#0F2942" stroke-width="2" stroke-linecap="round"/>' +
+            '<line x1="2.2" y1="-4.5" x2="2.6" y2="0.5" stroke="#0F2942" stroke-width="2" stroke-linecap="round"/>' +
+            '<rect x="-4.8" y="-13.5" width="9.6" height="9.5" rx="3.2" fill="' + shirt + '" stroke="#0F2942" stroke-width="1.5"/>' +
+            (waveArm
+              ? '<line x1="4.8" y1="-10.5" x2="8.5" y2="-15" stroke="#0F2942" stroke-width="1.8" stroke-linecap="round"/>'
+              : '<line x1="4.8" y1="-10.5" x2="7.5" y2="-7.5" stroke="#0F2942" stroke-width="1.8" stroke-linecap="round"/>') +
+            (hasPonytail ? '<circle cx="-5.5" cy="-19.5" r="2.6" fill="' + hair + '"/>' : '') +
+            '<circle cx="0" cy="-19" r="5.6" fill="' + skin + '" stroke="#0F2942" stroke-width="1.5"/>' +
+            '<path d="M-5.5,-19.8 A5.6,5.6 0 0,1 5.5,-19.8 Q2.5,-22.2 0,-21.4 Q-2.5,-22.2 -5.5,-19.8 Z" fill="' + hair + '"/>' +
+            '<circle cx="-1.8" cy="-18.6" r="0.8" fill="#0F2942"/>' +
+            '<circle cx="1.8" cy="-18.6" r="0.8" fill="#0F2942"/>' +
+            '<path d="M-1.5,-16.4 Q0,-15.1 1.5,-16.4" fill="none" stroke="#0F2942" stroke-width="1.1" stroke-linecap="round"/>' +
+            starBadge +
+          '</g>' +
+        '</g>'
+      );
+    }
+
+    function buildWindowStudentSvg(wx, wy, index) {
+      const skins = ['#FDE68A', '#FED7AA', '#FDBA74'];
+      const hairs = ['#0F2942', '#451A03', '#312E81'];
+      const shirts = ['#38BDF8', '#FB7185', '#34D399', '#A78BFA', '#F97316', '#60A5FA'];
+      const dur = (2.1 + (index % 3) * 0.45).toFixed(2);
+      const delay = ((index * 0.37) % 1.8).toFixed(2);
+      return (
+        '<g transform="translate(' + wx + ',' + wy + ')">' +
+          '<g class="stu-bob" style="--dur:' + dur + 's;--delay:' + delay + 's;">' +
+            '<rect x="-5" y="1" width="10" height="6" rx="2" fill="' + shirts[index % shirts.length] + '" stroke="#0F2942" stroke-width="1.2"/>' +
+            '<circle cx="0" cy="-3.5" r="4.8" fill="' + skins[index % skins.length] + '" stroke="#0F2942" stroke-width="1.3"/>' +
+            '<path d="M-4.7,-4.2 A4.8,4.8 0 0,1 4.7,-4.2 Z" fill="' + hairs[index % hairs.length] + '"/>' +
+            '<circle cx="-1.5" cy="-3.2" r="0.7" fill="#0F2942"/>' +
+            '<circle cx="1.5" cy="-3.2" r="0.7" fill="#0F2942"/>' +
+          '</g>' +
+        '</g>'
+      );
+    }
+
+    function buildFireworkSvg(cx, cy, color, dur, delay) {
+      let rays = '';
+      for (let a = 0; a < 8; a++) {
+        const rad = (a * Math.PI) / 4;
+        const x1 = (cx + Math.cos(rad) * 4).toFixed(1);
+        const y1 = (cy + Math.sin(rad) * 4).toFixed(1);
+        const x2 = (cx + Math.cos(rad) * 14).toFixed(1);
+        const y2 = (cy + Math.sin(rad) * 14).toFixed(1);
+        rays += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="2.2" stroke-linecap="round"/>';
+      }
+      return (
+        '<g class="firework-burst" style="--dur:' + dur + ';--delay:' + delay + ';">' +
+          rays +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="2.6" fill="#FFFFFF"/>' +
+        '</g>'
+      );
+    }
+
+    function renderCampusScene(stats) {
+      const override = getDemoStatsOverride();
+      const total = override ? override.totalParticipants : (Number(stats && stats.totalParticipants) || 0);
+      const cleared = override ? override.allClearedCount : (Number(stats && stats.allClearedCount) || 0);
+
+      // 1. 教室窗戶亮燈（50 人以上點亮溫暖黃光）
+      const winGroup = document.getElementById('campusWindowsGroup');
+      if (winGroup) {
+        winGroup.setAttribute('fill', total >= 50 ? '#FEF08A' : '#93C5FD');
+      }
+
+      // 2. 屋頂校牌發光特效（800 人最高盛典解鎖）
+      const signGroup = document.getElementById('campusSignGroup');
+      if (signGroup) {
+        if (total >= 800) signGroup.classList.add('sign-glow');
+        else signGroup.classList.remove('sign-glow');
+      }
+
+      // 3. 窗邊探頭學生（50 / 150 / 300 / 450 / 600 / 800 人逐扇坐滿）
+      const winStuLayer = document.getElementById('campusWindowStudentsLayer');
+      if (winStuLayer) {
+        const winCoords = [
+          [291, 68], [336, 68], [381, 68],
+          [519, 68], [564, 68], [609, 68]
+        ];
+        const thresholds = [50, 150, 300, 450, 600, 800];
+        let winHtml = '';
+        thresholds.forEach(function(th, idx) {
+          if (total >= th) {
+            winHtml += buildWindowStudentSvg(winCoords[idx][0], winCoords[idx][1], idx);
+          }
+        });
+        winStuLayer.innerHTML = winHtml;
+      }
+
+      // 4. 屋頂慶祝三角彩旗（150 人以上解鎖）
+      const buntingLayer = document.getElementById('campusBuntingLayer');
+      if (buntingLayer) {
+        if (total >= 150) {
+          const flagColors = ['#EF4444', '#FACC15', '#22C55E', '#38BDF8', '#EC4899', '#A855F7'];
+          let flags = '<g class="flag-sway">';
+          flags += '<path d="M258,36 Q340,50 422,42 M478,42 Q560,50 642,36" fill="none" stroke="#0F2942" stroke-width="1.8"/>';
+          for (let f = 0; f < 8; f++) {
+            const fx = 268 + f * 18;
+            const fy = 38 + Math.sin((f / 7) * Math.PI) * 6;
+            flags += '<polygon points="' + fx + ',' + fy + ' ' + (fx + 12) + ',' + (fy + 1) + ' ' + (fx + 6) + ',' + (fy + 11) + '" fill="' + flagColors[f % flagColors.length] + '" stroke="#0F2942" stroke-width="1.1"/>';
+          }
+          for (let f2 = 0; f2 < 8; f2++) {
+            const fx2 = 486 + f2 * 18;
+            const fy2 = 38 + Math.sin((f2 / 7) * Math.PI) * 6;
+            flags += '<polygon points="' + fx2 + ',' + fy2 + ' ' + (fx2 + 12) + ',' + (fy2 + 1) + ' ' + (fx2 + 6) + ',' + (fy2 + 11) + '" fill="' + flagColors[(f2 + 2) % flagColors.length] + '" stroke="#0F2942" stroke-width="1.1"/>';
+          }
+          flags += '</g>';
+          buntingLayer.innerHTML = flags;
+        } else {
+          buntingLayer.innerHTML = '';
+        }
+      }
+
+      // 5. 天空里程碑特效（300 人氣球與星星、550 人大彩虹、800 人動態煙火＋滿天彩帶紙花）
+      const skyLayer = document.getElementById('campusSkyEffectsLayer');
+      if (skyLayer) {
+        let skyHtml = '';
+        if (total >= 550) {
+          skyHtml +=
+            '<g opacity="0.76">' +
+              '<path d="M165,112 A285,235 0 0,1 735,112" fill="none" stroke="#EF4444" stroke-width="7"/>' +
+              '<path d="M172,112 A278,228 0 0,1 728,112" fill="none" stroke="#F97316" stroke-width="7"/>' +
+              '<path d="M179,112 A271,221 0 0,1 721,112" fill="none" stroke="#FACC15" stroke-width="7"/>' +
+              '<path d="M186,112 A264,214 0 0,1 714,112" fill="none" stroke="#22C55E" stroke-width="7"/>' +
+              '<path d="M193,112 A257,207 0 0,1 707,112" fill="none" stroke="#38BDF8" stroke-width="7"/>' +
+            '</g>';
+        }
+        if (total >= 300) {
+          const balloons = [
+            { x: 185, y: 26, c: '#FB7185', d: '3.2s', dl: '0s' },
+            { x: 222, y: 20, c: '#FACC15', d: '3.8s', dl: '0.6s' },
+            { x: 678, y: 22, c: '#34D399', d: '3.5s', dl: '0.3s' },
+            { x: 705, y: 34, c: '#A78BFA', d: '4.1s', dl: '0.9s' },
+            { x: 830, y: 30, c: '#38BDF8', d: '3.6s', dl: '0.5s' }
+          ];
+          balloons.forEach(function(b) {
+            skyHtml +=
+              '<g class="balloon-float" style="--dur:' + b.d + ';--delay:' + b.dl + ';">' +
+                '<line x1="' + b.x + '" y1="' + (b.y + 10) + '" x2="' + b.x + '" y2="' + (b.y + 28) + '" stroke="#0F2942" stroke-width="1.2" opacity="0.6"/>' +
+                '<ellipse cx="' + b.x + '" cy="' + b.y + '" rx="7.5" ry="9.5" fill="' + b.c + '" stroke="#0F2942" stroke-width="1.6"/>' +
+                '<ellipse cx="' + (b.x - 2.2) + '" cy="' + (b.y - 3) + '" rx="1.8" ry="2.6" fill="#FFFFFF" opacity="0.6"/>' +
+              '</g>';
+          });
+          const stars = [
+            [45, 42], [295, 14], [608, 14], [855, 52], [115, 48]
+          ];
+          stars.forEach(function(pt, idx) {
+            skyHtml +=
+              '<g class="star-twinkle" style="--dur:' + (2.0 + idx * 0.3) + 's;--delay:' + (idx * 0.4) + 's;">' +
+                '<polygon points="' + pt[0] + ',' + (pt[1] - 5) + ' ' + (pt[0] + 1.5) + ',' + (pt[1] - 1.5) + ' ' + (pt[0] + 5) + ',' + pt[1] + ' ' + (pt[0] + 1.5) + ',' + (pt[1] + 1.5) + ' ' + pt[0] + ',' + (pt[1] + 5) + ' ' + (pt[0] - 1.5) + ',' + (pt[1] + 1.5) + ' ' + (pt[0] - 5) + ',' + pt[1] + ' ' + (pt[0] - 1.5) + ',' + (pt[1] - 1.5) + '" fill="#FEF08A"/>' +
+              '</g>';
+          });
+        }
+        if (total >= 800) {
+          // 800 人最高盛典：四處綻放動態煙火＋飄落彩色紙花
+          skyHtml += buildFireworkSvg(98, 36, '#FACC15', '2.6s', '0s');
+          skyHtml += buildFireworkSvg(262, 18, '#FB7185', '2.9s', '0.7s');
+          skyHtml += buildFireworkSvg(638, 18, '#34D399', '2.7s', '1.2s');
+          skyHtml += buildFireworkSvg(812, 34, '#FEF08A', '3.1s', '0.4s');
+
+          const confettiColors = ['#FACC15', '#FB7185', '#34D399', '#38BDF8', '#A78BFA', '#F97316'];
+          for (let c = 0; c < 18; c++) {
+            const cx = (42 + c * 48 + seededRand(c + 99) * 16).toFixed(1);
+            const cy = (10 + seededRand(c + 41) * 42).toFixed(1);
+            const cdur = (2.6 + seededRand(c + 71) * 1.8).toFixed(2);
+            const cdel = (seededRand(c + 83) * 2.5).toFixed(2);
+            skyHtml +=
+              '<rect class="confetti-piece" x="' + cx + '" y="' + cy + '" width="5.5" height="3.2" rx="1" fill="' + confettiColors[c % confettiColors.length] + '" style="--dur:' + cdur + 's;--delay:' + cdel + 's;"/>';
+          }
+        }
+        skyLayer.innerHTML = skyHtml;
+      }
+
+      // 6. 動態學生群（隨參與人數平滑成長至 800 人滿校 80 位）
+      const studentsLayer = document.getElementById('campusStudentsLayer');
+      if (studentsLayer) {
+        const visibleCount = calcVisibleStudentCount(total);
+        const visibleStars = cleared <= 10
+          ? Math.min(cleared, visibleCount)
+          : Math.min(visibleCount, 24, Math.round(10 + Math.min(1, (cleared - 10) / 290) * 14));
+        const students = [];
+
+        const coreSpots = [
+          [448, 121], [412, 122], [486, 121], [372, 120], [528, 122],
+          [328, 121], [574, 120], [278, 122], [622, 121], [164, 121],
+          [726, 122], [234, 120]
+        ];
+
+        for (let i = 0; i < visibleCount; i++) {
+          let sx, sy;
+          if (i < coreSpots.length) {
+            sx = coreSpots[i][0];
+            sy = coreSpots[i][1];
+          } else {
+            sx = 28 + seededRand(i * 11 + 5) * 844;
+            sy = 114 + seededRand(i * 17 + 3) * 11.5;
+          }
+          const isStar = i < visibleStars;
+          const isStroll = (i % 5 === 2) && sx > 60 && sx < 820;
+          students.push({ x: sx, y: sy, index: i, isStar: isStar, isStroll: isStroll });
+        }
+
+        students.sort(function(a, b) { return a.y - b.y; });
+
+        studentsLayer.innerHTML = students.map(function(s) {
+          return buildStudentSvg(s.x, s.y, s.index, s.isStar, s.isStroll);
+        }).join('');
+      }
+    }
+
     async function loadPortalData(forceRefresh) {
       const box = document.getElementById('recordContent');
       box.innerHTML = '<div class="muted">正在即時同步三款遊戲通關紀錄...</div>';
@@ -657,9 +1116,10 @@
         const data = await apiFetchPortal(localProfile, Boolean(forceRefresh));
         renderPortal(data);
       } catch (err) {
+        renderCampusScene({ totalParticipants: 0, allClearedCount: 0 });
         box.innerHTML =
           '<div class="error-msg">連線失敗：' + escapeHtml(err.message || err) + '</div>' +
-          '<div class="muted" style="margin-top:6px;">請確認 Google Apps Script 已更新至 v2.2 並部署為「執行身分：我、誰可以存取：所有人」。</div>';
+          '<div class="muted" style="margin-top:6px;">請確認 Google Apps Script 已部署為「執行身分：我、誰可以存取：所有人」。</div>';
       }
     }
 
@@ -667,9 +1127,10 @@
       portalState = data;
       document.getElementById('schoolName').textContent = data.schoolName;
       document.getElementById('footerSchool').textContent = data.schoolName;
-      document.getElementById('footerVersion').textContent = '首頁 ' + data.version + ' · 三款遊戲即時同步';
+      document.getElementById('footerVersion').textContent = '首頁 ' + PORTAL_VERSION + ' · 動態校園動畫 · 四款遊戲即時同步';
       document.getElementById('syncedAtLabel').textContent = data.syncedAt ? ('同步時間：' + data.syncedAt) : '';
 
+      renderCampusScene(data.stats);
       renderRecordSection(data);
       renderGamesGrid(data);
       renderRewardStats(data);
@@ -724,8 +1185,12 @@
       }
 
       if (hasProfile && !isEditingProfile) {
+        const coreGames = data.games.filter(function(g) { return !g.requiresAllThree && g.id !== 'mission4'; });
+        const m4Game = getMission4Game(data);
+        const m4Unlocked = prog.clearedCount === 3;
+
         html += '<div class="progress-strip">';
-        data.games.forEach(function(g) {
+        coreGames.forEach(function(g) {
           const isPartial = !g.passed && g.passedLevelsCount > 0;
           const itemClass = g.passed ? 'done' : (isPartial ? 'partial' : '');
           let statusHtml = '<span class="badge badge-pending">尚未通關</span>';
@@ -743,6 +1208,21 @@
             '</div>';
         });
         html += '</div>';
+
+        const m4RowClass = m4Game.passed ? 'done' : (m4Unlocked ? 'unlocked' : '');
+        let m4Badge = '<span class="badge badge-lock">🔒 需完成前三任務解鎖（目前 ' + prog.clearedCount + ' / 3）</span>';
+        if (m4Game.passed) {
+          m4Badge = '<span class="badge badge-pass">✓ 值勤完畢</span> <span class="muted" style="font-size:0.8rem;">' + escapeHtml(m4Game.firstPassAt) + '</span>';
+        } else if (m4Unlocked) {
+          m4Badge = '<span class="badge badge-unlock">🔓 已解鎖！可開始挑戰任務 4</span>';
+        }
+        html +=
+          '<div class="m4-progress-row ' + m4RowClass + '">' +
+            '<div><strong>' + escapeHtml(m4Game.code + ' · ' + m4Game.title) + '</strong>' +
+              (m4Game.passed && m4Game.statusNote ? ' <span class="muted" style="font-size:0.82rem;">｜' + escapeHtml(m4Game.statusNote) + '</span>' : '') +
+            '</div>' +
+            '<div>' + m4Badge + '</div>' +
+          '</div>';
       }
 
       box.innerHTML = html;
@@ -804,11 +1284,34 @@
       }
     }
 
+    function getMission4Game(data) {
+      const found = (data && data.games)
+        ? data.games.find(function(g) { return g.id === 'mission4' || g.requiresAllThree; })
+        : null;
+      if (found) return found;
+      return {
+        id: 'mission4',
+        code: 'MISSION 04',
+        category: '校門值勤',
+        title: '校門不狂飆',
+        description: '進階解鎖任務！擔任敦中校門交安值勤員，於 150 秒內維持安全值大於 0 且達 600 分完成值勤。',
+        url: 'https://gate-duty.skkywei.chatgpt.site',
+        requiresAllThree: true,
+        unlocked: Boolean(data && data.progress && data.progress.clearedCount === 3),
+        passed: false,
+        firstPassAt: '',
+        statusNote: ''
+      };
+    }
+
     function renderGamesGrid(data) {
       const grid = document.getElementById('gamesGrid');
+      const m4Wrap = document.getElementById('mission4Container');
       const hasProfile = Boolean(data.profile && data.profile.className && data.profile.name);
+      const clearedCount = (data.progress && data.progress.clearedCount) ? data.progress.clearedCount : 0;
 
-      grid.innerHTML = data.games.map(function(g) {
+      const coreGames = data.games.filter(function(g) { return !g.requiresAllThree && g.id !== 'mission4'; });
+      grid.innerHTML = coreGames.map(function(g) {
         let statusTag = '<span class="badge badge-pending">待挑戰</span>';
         if (hasProfile) {
           if (g.passed) statusTag = '<span class="badge badge-pass">已通關</span>';
@@ -829,13 +1332,91 @@
           '</article>'
         );
       }).join('');
+
+      const m4 = getMission4Game(data);
+      const isUnlocked = hasProfile && clearedCount === 3;
+      let m4StatusTag = '<span class="badge badge-lock">🔒 需完成前三任務解鎖</span>';
+      let m4ActionHtml = '';
+
+      if (isUnlocked) {
+        m4StatusTag = m4.passed
+          ? '<span class="badge badge-pass">✓ 已通關</span>'
+          : '<span class="badge badge-unlock">🔓 已解鎖 · 可挑戰</span>';
+        m4ActionHtml = '<a class="btn btn-primary" href="' + escapeHtml(m4.url) + '" target="_blank" rel="noopener noreferrer">' +
+          (m4.passed ? '再次挑戰值勤 ↗' : '開始任務 4 挑戰 ↗') + '</a>';
+      } else {
+        const lockLabel = hasProfile
+          ? ('🔒 尚需完成前三任務（目前 ' + clearedCount + ' / 3）')
+          : '🔒 請先查詢紀錄並完成前三任務';
+        m4ActionHtml = '<button class="btn btn-locked" type="button" disabled>' + lockLabel + '</button>';
+      }
+
+      if (m4Wrap) {
+        m4Wrap.innerHTML =
+          '<article class="mission4-card ' + (isUnlocked ? '' : 'is-locked') + '">' +
+            '<div class="mission4-card-main">' +
+              '<div class="mission-meta" style="justify-content:flex-start;gap:10px;flex-wrap:wrap;">' +
+                '<span class="mission-code">' + escapeHtml(m4.code + ' · ' + m4.category) + '</span>' +
+                m4StatusTag +
+              '</div>' +
+              '<h3 class="game-title" style="margin-bottom:6px;">' + escapeHtml(m4.title) + '</h3>' +
+              '<p class="game-desc" style="margin:0;">' + escapeHtml(m4.description) + '</p>' +
+            '</div>' +
+            '<div class="mission4-card-action">' + m4ActionHtml + '</div>' +
+          '</article>';
+      }
     }
 
     function renderRewardStats(data) {
-      const s = data.stats || { totalParticipants: 0, allClearedCount: 0, remainingAwardSlots: data.topLimit };
+      const s = data.stats || { totalParticipants: 0, allClearedCount: 0, mission4PlayedCount: 0, mission4PassedCount: 0 };
       document.getElementById('rewardStats').innerHTML =
         '<span class="stat-chip">已登錄參與人數：' + s.totalParticipants + ' 人</span>' +
         '<span class="stat-chip">三款全通關：' + s.allClearedCount + ' 人</span>';
+
+      const m4StatsEl = document.getElementById('m4Stats');
+      if (m4StatsEl) {
+        m4StatsEl.innerHTML =
+          '<span class="stat-chip">已參與值勤人數：' + (s.mission4PlayedCount || 0) + ' 人</span>' +
+          '<span class="stat-chip">校門不狂飆過關：' + (s.mission4PassedCount || 0) + ' 人</span>';
+      }
+    }
+
+    function openM4HonorModal() {
+      const modal = document.getElementById('m4HonorModal');
+      const body = document.getElementById('m4HonorModalBody');
+      modal.classList.add('open');
+
+      const list = (portalState && portalState.stats && portalState.stats.mission4HonorRoll)
+        ? portalState.stats.mission4HonorRoll
+        : [];
+      if (!list.length) {
+        body.innerHTML = '<p class="muted">目前尚無「校門不狂飆」過關紀錄，完成前三款任務即可解鎖挑戰！</p>';
+        return;
+      }
+
+      body.innerHTML =
+        '<p class="muted" style="margin:0 0 10px;">目前共 <strong>' + list.length + '</strong> 位同學通過任務 4「校門不狂飆」（依首次過關時間排序）</p>' +
+        '<table>' +
+          '<thead><tr><th>名次</th><th>班級</th><th>姓名</th><th>通關模式</th><th>最高分</th><th>首次過關時間</th></tr></thead>' +
+          '<tbody>' +
+            list.map(function(item) {
+              return '<tr>' +
+                '<td><strong>#' + item.rank + '</strong></td>' +
+                '<td>' + escapeHtml(item.className) + '</td>' +
+                '<td>' + escapeHtml(item.name) + '</td>' +
+                '<td>' + escapeHtml(item.modesText || '值勤完畢') + '</td>' +
+                '<td><strong>' + escapeHtml(item.bestScore) + '</strong></td>' +
+                '<td style="font-size:0.84rem;color:#475569;">' + escapeHtml(item.firstPassAt) + '</td>' +
+              '</tr>';
+            }).join('') +
+          '</tbody>' +
+        '</table>';
+    }
+
+    function closeM4HonorModal(e) {
+      if (!e || e.target === document.getElementById('m4HonorModal')) {
+        document.getElementById('m4HonorModal').classList.remove('open');
+      }
     }
 
     function openHonorModal() {
@@ -850,6 +1431,7 @@
       }
 
       body.innerHTML =
+        '<p class="muted" style="margin:0 0 10px;">目前共 <strong>' + list.length + '</strong> 位同學完成三款全通關（依最後一款首次通關時間排序）</p>' +
         '<table>' +
           '<thead><tr><th>名次</th><th>班級</th><th>姓名</th><th>全通關時間</th></tr></thead>' +
           '<tbody>' +
