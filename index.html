@@ -709,7 +709,7 @@
 
     <section class="card card-m4">
       <div class="section-title">
-        <span>任務 4｜校門不狂飆 過關匯整</span>
+        <span>進階挑戰：校門不狂飆 過關</span>
         <button class="btn btn-outline" type="button" onclick="openM4HonorModal()">查看校門不狂飆過關名單</button>
       </div>
       <div class="reward-stats" id="m4Stats">
@@ -719,7 +719,7 @@
 
     <footer class="footer">
       <p><strong id="footerSchool">臺北市立敦化國民中學</strong> | CARE 300 交通安全教育</p>
-      <p id="footerVersion">首頁 v2.7 · 動態校園動畫 · 四款遊戲即時同步</p>
+      <p id="footerVersion">首頁 v2.10 · 動態校園動畫 · 四款遊戲即時同步</p>
     </footer>
   </div>
 
@@ -738,7 +738,7 @@
   <div class="modal-backdrop" id="m4HonorModal" onclick="closeM4HonorModal(event)">
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <strong>任務 4｜校門不狂飆 過關名單</strong>
+        <strong>進階挑戰：校門不狂飆 過關名單</strong>
         <button class="btn btn-outline" type="button" style="padding:4px 10px;" onclick="closeM4HonorModal()">關閉</button>
       </div>
       <div class="modal-body" id="m4HonorModalBody">
@@ -750,7 +750,7 @@
   <script>
     // 已預先填入您的 Google Apps Script API 網址（更新部署時選「管理部署作業 → 新版本」即可維持同一網址）
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxhmDl6GSUlDKut6AmUJ4UCOJEXfquEfS9b3NQDLMP-Y8AakzX-RZGcVopAamceaoRg/exec';
-    const PORTAL_VERSION = 'v2.7';
+    const PORTAL_VERSION = 'v2.10';
 
     let portalState = null;
     let isEditingProfile = false;
@@ -1187,7 +1187,6 @@
       if (hasProfile && !isEditingProfile) {
         const coreGames = data.games.filter(function(g) { return !g.requiresAllThree && g.id !== 'mission4'; });
         const m4Game = getMission4Game(data);
-        const m4Unlocked = prog.clearedCount === 3;
 
         html += '<div class="progress-strip">';
         coreGames.forEach(function(g) {
@@ -1209,12 +1208,10 @@
         });
         html += '</div>';
 
-        const m4RowClass = m4Game.passed ? 'done' : (m4Unlocked ? 'unlocked' : '');
-        let m4Badge = '<span class="badge badge-lock">🔒 需完成前三任務解鎖（目前 ' + prog.clearedCount + ' / 3）</span>';
+        const m4RowClass = m4Game.passed ? 'done' : 'unlocked';
+        let m4Badge = '<span class="badge badge-unlock">⭐ 進階挑戰 · 尚未通關</span>';
         if (m4Game.passed) {
           m4Badge = '<span class="badge badge-pass">✓ 值勤完畢</span> <span class="muted" style="font-size:0.8rem;">' + escapeHtml(m4Game.firstPassAt) + '</span>';
-        } else if (m4Unlocked) {
-          m4Badge = '<span class="badge badge-unlock">🔓 已解鎖！可開始挑戰任務 4</span>';
         }
         html +=
           '<div class="m4-progress-row ' + m4RowClass + '">' +
@@ -1294,10 +1291,10 @@
         code: 'MISSION 04',
         category: '校門值勤',
         title: '校門不狂飆',
-        description: '進階解鎖任務！擔任敦中校門交安值勤員，於 150 秒內維持安全值大於 0 且達 600 分完成值勤。',
+        description: '進階挑戰任務！擔任敦中校門交安值勤員。',
         url: 'https://gate-duty.skkywei.chatgpt.site',
         requiresAllThree: true,
-        unlocked: Boolean(data && data.progress && data.progress.clearedCount === 3),
+        unlocked: true,
         passed: false,
         firstPassAt: '',
         statusNote: ''
@@ -1334,33 +1331,30 @@
       }).join('');
 
       const m4 = getMission4Game(data);
-      const isUnlocked = hasProfile && clearedCount === 3;
-      let m4StatusTag = '<span class="badge badge-lock">🔒 需完成前三任務解鎖</span>';
-      let m4ActionHtml = '';
-
-      if (isUnlocked) {
+      let m4StatusTag = '<span class="badge badge-unlock">⭐ 進階挑戰</span>';
+      if (hasProfile) {
         m4StatusTag = m4.passed
           ? '<span class="badge badge-pass">✓ 已通關</span>'
-          : '<span class="badge badge-unlock">🔓 已解鎖 · 可挑戰</span>';
-        m4ActionHtml = '<a class="btn btn-primary" href="' + escapeHtml(m4.url) + '" target="_blank" rel="noopener noreferrer">' +
-          (m4.passed ? '再次挑戰值勤 ↗' : '開始任務 4 挑戰 ↗') + '</a>';
-      } else {
-        const lockLabel = hasProfile
-          ? ('🔒 尚需完成前三任務（目前 ' + clearedCount + ' / 3）')
-          : '🔒 請先查詢紀錄並完成前三任務';
-        m4ActionHtml = '<button class="btn btn-locked" type="button" disabled>' + lockLabel + '</button>';
+          : '<span class="badge badge-unlock">⭐ 進階挑戰 · 待挑戰</span>';
       }
+      const m4ActionHtml = '<a class="btn btn-primary" href="' + escapeHtml(m4.url) + '" target="_blank" rel="noopener noreferrer">' +
+        (m4.passed ? '再次挑戰值勤 ↗' : '開始進階挑戰 ↗') + '</a>';
+
+      const m4DescClean = String(m4.description || '')
+        .replace(/進階解鎖任務！?/g, '進階挑戰任務！')
+        .replace(/，?於\s*150\s*秒內維持安全值大於\s*0\s*且達\s*600\s*分完成值勤。?/g, '。')
+        .replace(/。。+/g, '。');
 
       if (m4Wrap) {
         m4Wrap.innerHTML =
-          '<article class="mission4-card ' + (isUnlocked ? '' : 'is-locked') + '">' +
+          '<article class="mission4-card">' +
             '<div class="mission4-card-main">' +
               '<div class="mission-meta" style="justify-content:flex-start;gap:10px;flex-wrap:wrap;">' +
                 '<span class="mission-code">' + escapeHtml(m4.code + ' · ' + m4.category) + '</span>' +
                 m4StatusTag +
               '</div>' +
               '<h3 class="game-title" style="margin-bottom:6px;">' + escapeHtml(m4.title) + '</h3>' +
-              '<p class="game-desc" style="margin:0;">' + escapeHtml(m4.description) + '</p>' +
+              '<p class="game-desc" style="margin:0;">' + escapeHtml(m4DescClean) + '</p>' +
             '</div>' +
             '<div class="mission4-card-action">' + m4ActionHtml + '</div>' +
           '</article>';
@@ -1390,7 +1384,7 @@
         ? portalState.stats.mission4HonorRoll
         : [];
       if (!list.length) {
-        body.innerHTML = '<p class="muted">目前尚無「校門不狂飆」過關紀錄，完成前三款任務即可解鎖挑戰！</p>';
+        body.innerHTML = '<p class="muted">目前尚無「校門不狂飆」過關紀錄，快來挑戰進階任務成為第一位值勤達人！</p>';
         return;
       }
 
